@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austin Crime Data — ML Dashboard</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Austin Crime Data — ML pregled</h1>
+      <p>2024–2026 • EDA na X_train • 5-fold CV PR-AUC</p>
+    </header>
+
+    <div id="error-box" class="error-box"></div>
+
+    <section id="kpis" class="kpi-grid"></section>
+
+    <main class="charts-grid">
+      <article class="card">
+        <h2>1. Filtriranje redova</h2>
+        <div class="canvas-wrap"><canvas id="funnelChart"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>2. Sirovi Clearance Status</h2>
+        <div class="canvas-wrap"><canvas id="statusChart"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>3. Modeli (5-fold CV PR-AUC)</h2>
+        <div class="canvas-wrap"><canvas id="modelsChart"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>4. Stopa rešenosti po satu (%)</h2>
+        <div class="canvas-wrap"><canvas id="hourlyChart"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>5. Top lokacije — rešenost (%)</h2>
+        <div class="canvas-wrap"><canvas id="locationChart"></canvas></div>
+      </article>
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
