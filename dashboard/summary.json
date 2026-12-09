@@ -7,50 +7,250 @@
     "train_neg_pct": 76.92
   },
   "funnel": [
-    { "stage": "Sirovi CSV (2003–2026)", "rows": 2642285 },
-    { "stage": "Period 2024–2026", "rows": 182295 },
-    { "stage": "Validan Clearance Status (C/N/O)", "rows": 182295 },
-    { "stage": "Trening skup (80%)", "rows": 145836 },
-    { "stage": "Test skup (20%)", "rows": 36459 }
+    {
+      "stage": "Sirovi CSV (2003–2026)",
+      "rows": 2642285
+    },
+    {
+      "stage": "Period 2024–2026",
+      "rows": 205491
+    },
+    {
+      "stage": "Validan Clearance Status (C/N/O)",
+      "rows": 182295
+    },
+    {
+      "stage": "Trening skup (80%)",
+      "rows": 145836
+    },
+    {
+      "stage": "Test skup (20%)",
+      "rows": 36459
+    }
   ],
   "raw_clearance_status": {
+    "N": 1327682,
     "NaN": 633678,
     "C": 597679,
     "O": 83245,
     "9": 1
   },
   "family_violence": [
-    { "Family Violence": "Y", "count": 21500, "rate_pct": 54.2 },
-    { "Family Violence": "N", "count": 124336, "rate_pct": 17.7 }
+    {
+      "Family Violence": "N",
+      "count": 133842,
+      "rate_pct": 20.19
+    },
+    {
+      "Family Violence": "Y",
+      "count": 11994,
+      "rate_pct": 55.24
+    }
   ],
   "top_locations": [
-    { "Location Type": "RESIDENCE / SINGLE FAMILY", "count": 48200, "rate_pct": 28.4 },
-    { "Location Type": "STREET / HIGHWAY / ROADWAY", "count": 26100, "rate_pct": 14.1 },
-    { "Location Type": "PARKING LOT / GARAGE", "count": 15400, "rate_pct": 12.8 },
-    { "Location Type": "APARTMENT / CONDO", "count": 14900, "rate_pct": 26.5 },
-    { "Location Type": "COMMERCIAL / RETAIL", "count": 13200, "rate_pct": 19.3 },
-    { "Location Type": "RESTAURANT / BAR", "count": 5100, "rate_pct": 21.0 },
-    { "Location Type": "HOTEL / MOTEL", "count": 3400, "rate_pct": 24.6 },
-    { "Location Type": "PARK / PLAYGROUND", "count": 2600, "rate_pct": 16.2 },
-    { "Location Type": "SCHOOL / COLLEGE", "count": 2100, "rate_pct": 29.1 },
-    { "Location Type": "OTHER / UNKNOWN", "count": 14836, "rate_pct": 22.7 }
+    {
+      "Location Type": "RESIDENCE / HOME",
+      "count": 55431,
+      "rate_pct": 16.26
+    },
+    {
+      "Location Type": "HWY / ROAD / ALLEY/ STREET/ SIDEWALK",
+      "count": 27073,
+      "rate_pct": 46.71
+    },
+    {
+      "Location Type": "PARKING /DROP LOT/ GARAGE",
+      "count": 18979,
+      "rate_pct": 18.26
+    },
+    {
+      "Location Type": "COMMERCIAL / OFFICE BUILDING",
+      "count": 5002,
+      "rate_pct": 10.78
+    },
+    {
+      "Location Type": "OTHER / UNKNOWN",
+      "count": 4699,
+      "rate_pct": 10.09
+    },
+    {
+      "Location Type": "DEPARTMENT / DISCOUNT STORE",
+      "count": 3163,
+      "rate_pct": 28.07
+    },
+    {
+      "Location Type": "HOTEL / MOTEL / ETC.",
+      "count": 3092,
+      "rate_pct": 22.74
+    },
+    {
+      "Location Type": "RESTAURANT",
+      "count": 2985,
+      "rate_pct": 23.15
+    },
+    {
+      "Location Type": "GROCERY / SUPERMARKET",
+      "count": 2626,
+      "rate_pct": 30.01
+    },
+    {
+      "Location Type": "BAR / NIGHTCLUB",
+      "count": 2517,
+      "rate_pct": 12.16
+    }
   ],
   "hourly_clearance": [
-    { "hour": 0, "count": 5400, "rate_pct": 21.5 },
-    { "hour": 3, "count": 4100, "rate_pct": 20.1 },
-    { "hour": 6, "count": 4300, "rate_pct": 22.0 },
-    { "hour": 9, "count": 6200, "rate_pct": 24.8 },
-    { "hour": 12, "count": 7500, "rate_pct": 25.1 },
-    { "hour": 15, "count": 7900, "rate_pct": 24.2 },
-    { "hour": 18, "count": 8200, "rate_pct": 23.4 },
-    { "hour": 21, "count": 6900, "rate_pct": 22.1 }
+    {
+      "hour": 0,
+      "count": 12454,
+      "rate_pct": 17.24
+    },
+    {
+      "hour": 1,
+      "count": 6082,
+      "rate_pct": 34.5
+    },
+    {
+      "hour": 2,
+      "count": 5860,
+      "rate_pct": 37.75
+    },
+    {
+      "hour": 3,
+      "count": 4462,
+      "rate_pct": 33.12
+    },
+    {
+      "hour": 4,
+      "count": 3315,
+      "rate_pct": 30.2
+    },
+    {
+      "hour": 5,
+      "count": 2520,
+      "rate_pct": 24.48
+    },
+    {
+      "hour": 6,
+      "count": 2611,
+      "rate_pct": 22.21
+    },
+    {
+      "hour": 7,
+      "count": 3275,
+      "rate_pct": 21.07
+    },
+    {
+      "hour": 8,
+      "count": 4378,
+      "rate_pct": 18.09
+    },
+    {
+      "hour": 9,
+      "count": 4415,
+      "rate_pct": 18.62
+    },
+    {
+      "hour": 10,
+      "count": 5222,
+      "rate_pct": 17.79
+    },
+    {
+      "hour": 11,
+      "count": 5175,
+      "rate_pct": 17.1
+    },
+    {
+      "hour": 12,
+      "count": 9970,
+      "rate_pct": 9.31
+    },
+    {
+      "hour": 13,
+      "count": 5492,
+      "rate_pct": 16.13
+    },
+    {
+      "hour": 14,
+      "count": 5696,
+      "rate_pct": 18.54
+    },
+    {
+      "hour": 15,
+      "count": 6655,
+      "rate_pct": 21.52
+    },
+    {
+      "hour": 16,
+      "count": 7290,
+      "rate_pct": 23.35
+    },
+    {
+      "hour": 17,
+      "count": 7496,
+      "rate_pct": 22.28
+    },
+    {
+      "hour": 18,
+      "count": 7678,
+      "rate_pct": 22.79
+    },
+    {
+      "hour": 19,
+      "count": 6951,
+      "rate_pct": 23.64
+    },
+    {
+      "hour": 20,
+      "count": 6906,
+      "rate_pct": 24.15
+    },
+    {
+      "hour": 21,
+      "count": 7072,
+      "rate_pct": 28.08
+    },
+    {
+      "hour": 22,
+      "count": 7784,
+      "rate_pct": 30.13
+    },
+    {
+      "hour": 23,
+      "count": 7077,
+      "rate_pct": 33.01
+    }
   ],
   "models": [
-    { "model": "HistGradientBoosting", "cv_pr_auc_mean": 0.8335, "cv_pr_auc_std": 0.0015 },
-    { "model": "StackingClassifier", "cv_pr_auc_mean": 0.8315, "cv_pr_auc_std": 0.0020 },
-    { "model": "MLPClassifier", "cv_pr_auc_mean": 0.8193, "cv_pr_auc_std": 0.0025 },
-    { "model": "LogisticRegression", "cv_pr_auc_mean": 0.8068, "cv_pr_auc_std": 0.0021 },
-    { "model": "RandomForest", "cv_pr_auc_mean": 0.7750, "cv_pr_auc_std": 0.0032 },
-    { "model": "Dummy (prior)", "cv_pr_auc_mean": 0.2308, "cv_pr_auc_std": 0.0000 }
+    {
+      "model": "HistGradientBoosting",
+      "cv_pr_auc_mean": 0.8335,
+      "cv_pr_auc_std": 0.0015
+    },
+    {
+      "model": "StackingClassifier",
+      "cv_pr_auc_mean": 0.8315,
+      "cv_pr_auc_std": 0.002
+    },
+    {
+      "model": "MLPClassifier",
+      "cv_pr_auc_mean": 0.8193,
+      "cv_pr_auc_std": 0.0025
+    },
+    {
+      "model": "LogisticRegression",
+      "cv_pr_auc_mean": 0.8068,
+      "cv_pr_auc_std": 0.0021
+    },
+    {
+      "model": "RandomForest",
+      "cv_pr_auc_mean": 0.775,
+      "cv_pr_auc_std": 0.0032
+    },
+    {
+      "model": "Dummy (prior)",
+      "cv_pr_auc_mean": 0.2308,
+      "cv_pr_auc_std": 0.0
+    }
   ]
 }
