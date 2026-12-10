@@ -4,21 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Austin Crime Data — ML Dashboard</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=3" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="app">
     <header class="header">
       <h1>Austin Crime Data — ML pregled</h1>
-      <p>2024–2026 • EDA na X_train • 5-fold CV PR-AUC</p>
+      <p>2024–2026 • EDA na X_train • 5-fold CV PR-AUC • X_test evaluacija</p>
     </header>
 
-    <div id="error-box" class="error-box"></div>
+    <div id="error-box" class="error-box" role="alert"></div>
 
-    <section id="kpis" class="kpi-grid"></section>
+    <section id="kpis" class="kpi-grid" aria-label="Ključni pokazatelji"></section>
 
-    <main class="charts-grid">
+    <section id="tuning-comparison" aria-label="Poređenje PRE i POSLE podešavanja hiperparametara"></section>
+
+    <main class="charts-grid" aria-label="Vizuelizacije podataka i modela">
       <article class="card">
         <h2>1. Filtriranje redova</h2>
         <div class="canvas-wrap"><canvas id="funnelChart"></canvas></div>
@@ -46,6 +48,6 @@
     </main>
   </div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=3"></script>
 </body>
 </html>

@@ -13,6 +13,14 @@ const commonOpts = {
   },
 };
 
+const CLEARANCE_LABELS = {
+  C: "C — Rešen slučaj",
+  N: "N — Nerešen slučaj",
+  O: "O — Drugi ishod",
+  NaN: "NaN — Bez oznake",
+  9: "9 — Nevažeća oznaka",
+};
+
 function showError(msg) {
   const box = document.getElementById("error-box");
   box.style.display = "block";
@@ -57,6 +65,77 @@ function renderKpis(data) {
     .join("");
 }
 
+function renderTuningComparison(data) {
+  const container = document.getElementById("tuning-comparison");
+  const t = data.tuning_and_test_evaluation;
+  if (!container || !t) return;
+
+  const pre = t.pre_vs_post_cv.pre_tuning;
+  const post = t.pre_vs_post_cv.post_tuning;
+  const test = t.test_evaluation;
+
+  container.setAttribute(
+    "style",
+    "display:flex;flex-direction:column;gap:8px;padding:10px 14px;margin-bottom:10px;background:#1e293b;border:1px solid #334155;border-radius:8px;color:#e2e8f0;font-size:11px;"
+  );
+
+  const panelBase =
+    "background:#0f172a;border:1px solid #334155;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;";
+  const panelBest =
+    "background:#0f172a;border:1px solid #38bdf8;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;";
+  const rowTop =
+    "display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#94a3b8;";
+  const valStyle =
+    "font-size:15px;font-weight:700;color:#38bdf8;line-height:1.25;font-variant-numeric:tabular-nums;";
+  const metaStyle =
+    "display:flex;justify-content:space-between;gap:8px;margin-top:4px;padding-top:4px;border-top:1px solid #1e293b;font-size:10px;color:#cbd5e1;font-variant-numeric:tabular-nums;";
+
+  container.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;">${t.model} · ${t.cv_strategy}</div>
+        <div style="font-size:12px;font-weight:600;color:#f1f5f9;">Poređenje PRE vs. POSLE podešavanja</div>
+      </div>
+      <div style="font-size:10px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.4);color:#e2e8f0;border-radius:999px;padding:2px 8px;">
+        Test PR-AUC: <strong>${test.pr_auc.toFixed(4)}</strong>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+      <div style="${panelBase}">
+        <div style="${rowTop}">
+          <span style="font-weight:600;color:#e2e8f0;">PRE tuning</span>
+          <span>${pre.elapsed_seconds} s</span>
+        </div>
+        <div style="${valStyle}">${pre.cv_pr_auc_mean.toFixed(4)} <span style="font-size:10px;font-weight:400;color:#94a3b8;">± ${pre.cv_pr_auc_std.toFixed(4)}</span></div>
+        <div style="font-size:9px;color:#94a3b8;">5-fold CV PR-AUC</div>
+        <div style="${metaStyle}">
+          <span>Train: <strong style="color:#f1f5f9;">${pre.train_pr_auc.toFixed(4)}</strong></span>
+          <span>Δ (Train−CV): <strong style="color:#f1f5f9;">${pre.train_minus_cv.toFixed(4)}</strong></span>
+        </div>
+      </div>
+
+      <div style="${panelBest}">
+        <div style="${rowTop}">
+          <span style="font-weight:600;color:#38bdf8;">POSLE tuning</span>
+          <span>${post.search_elapsed_seconds} s</span>
+        </div>
+        <div style="${valStyle}">${post.cv_pr_auc_mean.toFixed(4)} <span style="font-size:10px;font-weight:400;color:#94a3b8;">± ${post.cv_pr_auc_std.toFixed(4)}</span></div>
+        <div style="font-size:9px;color:#94a3b8;">5-fold CV PR-AUC</div>
+        <div style="${metaStyle}">
+          <span>Train: <strong style="color:#f1f5f9;">${post.train_pr_auc.toFixed(4)}</strong></span>
+          <span>Δ (Train−CV): <strong style="color:#f1f5f9;">${post.train_minus_cv.toFixed(4)}</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;color:#94a3b8;padding-top:4px;border-top:1px solid #334155;font-variant-numeric:tabular-nums;">
+      <span>X_test (prag ${test.threshold}): <strong style="color:#e2e8f0;">F1 ${test.f1_score.toFixed(4)}</strong> · <strong style="color:#e2e8f0;">Prec ${test.precision.toFixed(4)}</strong> · <strong style="color:#e2e8f0;">Rec ${test.recall.toFixed(4)}</strong> · <strong style="color:#e2e8f0;">Acc ${test.accuracy.toFixed(4)}</strong></span>
+      <span>ROC-AUC: <strong style="color:#e2e8f0;">${test.roc_auc.toFixed(4)}</strong></span>
+    </div>
+  `;
+}
+
 function renderCharts(data) {
   new Chart(document.getElementById("funnelChart"), {
     type: "bar",
@@ -82,11 +161,11 @@ function renderCharts(data) {
   new Chart(document.getElementById("statusChart"), {
     type: "doughnut",
     data: {
-      labels: statusEntries.map(([k]) => k),
+      labels: statusEntries.map(([k]) => CLEARANCE_LABELS[k] || `${k} — Ostala oznaka`),
       datasets: [
         {
           data: statusEntries.map(([, v]) => v),
-          backgroundColor: ["#3b82f6", "#64748b", "#34d399", "#fbbf24"],
+          backgroundColor: ["#3b82f6", "#64748b", "#34d399", "#fbbf24", "#f87171"],
         },
       ],
     },
@@ -171,6 +250,7 @@ async function init() {
     }
     const data = await res.json();
     renderKpis(data);
+    renderTuningComparison(data);
     renderCharts(data);
   } catch (err) {
     showError(`${err.message} — pokreni python -m http.server 8000 u root folderu.`);

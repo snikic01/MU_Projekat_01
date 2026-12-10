@@ -252,5 +252,48 @@
       "cv_pr_auc_mean": 0.2308,
       "cv_pr_auc_std": 0.0
     }
-  ]
+  ],
+  "tuning_and_test_evaluation": {
+    "model": "HistGradientBoostingClassifier",
+    "cv_strategy": "StratifiedKFold(n_splits=5)",
+    "primary_metric": "PR-AUC (average_precision)",
+    "best_hyperparameters": {
+      "clf__l2_regularization": 3.254442364744264,
+      "clf__learning_rate": 0.03676938948325203,
+      "clf__max_iter": 237,
+      "clf__max_leaf_nodes": 58,
+      "clf__min_samples_leaf": 39
+    },
+    "pre_vs_post_cv": {
+      "pre_tuning": {
+        "label": "PRE tuning (osnovni)",
+        "cv_pr_auc_mean": 0.8335,
+        "cv_pr_auc_std": 0.0015,
+        "train_pr_auc": 0.8495,
+        "train_minus_cv": 0.0161,
+        "elapsed_seconds": 452.8
+      },
+      "post_tuning": {
+        "label": "POSLE tuning (RandomizedSearchCV)",
+        "cv_pr_auc_mean": 0.8341,
+        "cv_pr_auc_std": 0.0017,
+        "train_pr_auc": 0.8469,
+        "train_minus_cv": 0.0128,
+        "search_elapsed_seconds": 6798.1
+      }
+    },
+    "test_evaluation": {
+      "threshold": 0.5,
+      "pr_auc": 0.8433,
+      "roc_auc": 0.9371,
+      "precision": 0.8105,
+      "recall": 0.7110,
+      "f1_score": 0.7575,
+      "accuracy": 0.8950,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [26647, 1399],
+        [2431, 5982]
+      ]
+    }
+  }
 }
