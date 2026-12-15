@@ -287,12 +287,18 @@
       "pr_auc": 0.8433,
       "roc_auc": 0.9371,
       "precision": 0.8105,
-      "recall": 0.7110,
+      "recall": 0.711,
       "f1_score": 0.7575,
-      "accuracy": 0.8950,
+      "accuracy": 0.895,
       "confusion_matrix_tn_fp_fn_tp": [
-        [26647, 1399],
-        [2431, 5982]
+        [
+          26647,
+          1399
+        ],
+        [
+          2431,
+          5982
+        ]
       ]
     }
   },
@@ -300,32 +306,350 @@
     "model": "HistGradientBoostingRegressor (HGB_bez_redukcije)",
     "target": "log1p(time_to_clear_hours)",
     "spearman_correlation": [
-      { "atribut": "report_lag_hours", "spearman_r": 0.522984 },
-      { "atribut": "Highest Offense Code", "spearman_r": 0.503845 },
-      { "atribut": "is_weekend", "spearman_r": 0.145805 },
-      { "atribut": "Report Time", "spearman_r": -0.061051 },
-      { "atribut": "occ_dayofweek", "spearman_r": 0.041219 },
-      { "atribut": "occ_month", "spearman_r": 0.017423 },
-      { "atribut": "occ_hour", "spearman_r": 0.012196 },
-      { "atribut": "Occurred Time", "spearman_r": 0.001031 }
+      {
+        "atribut": "report_lag_hours",
+        "spearman_r": 0.522984
+      },
+      {
+        "atribut": "Highest Offense Code",
+        "spearman_r": 0.503845
+      },
+      {
+        "atribut": "is_weekend",
+        "spearman_r": 0.145805
+      },
+      {
+        "atribut": "Report Time",
+        "spearman_r": -0.061051
+      },
+      {
+        "atribut": "occ_dayofweek",
+        "spearman_r": 0.041219
+      },
+      {
+        "atribut": "occ_month",
+        "spearman_r": 0.017423
+      },
+      {
+        "atribut": "occ_hour",
+        "spearman_r": 0.012196
+      },
+      {
+        "atribut": "Occurred Time",
+        "spearman_r": 0.001031
+      }
     ],
     "permutation_importance_mae_hours": [
-      { "atribut": "report_lag_hours", "porast_mae_sati_mean": 15.855490, "porast_mae_sati_std": 0.874809 },
-      { "atribut": "Highest Offense Code", "porast_mae_sati_mean": 12.902490, "porast_mae_sati_std": 0.145884 },
-      { "atribut": "Family Violence", "porast_mae_sati_mean": 11.126442, "porast_mae_sati_std": 0.442329 },
-      { "atribut": "is_weekend", "porast_mae_sati_mean": 1.677514, "porast_mae_sati_std": 0.105634 },
-      { "atribut": "Occurred Time", "porast_mae_sati_mean": 0.250015, "porast_mae_sati_std": 0.057430 },
-      { "atribut": "Report Time", "porast_mae_sati_mean": 0.105634, "porast_mae_sati_std": 0.004394 },
-      { "atribut": "Category Description", "porast_mae_sati_mean": 0.068702, "porast_mae_sati_std": 0.007398 },
-      { "atribut": "Council District", "porast_mae_sati_mean": 0.067366, "porast_mae_sati_std": 0.028736 },
-      { "atribut": "occ_month", "porast_mae_sati_mean": 0.044260, "porast_mae_sati_std": 0.038747 },
-      { "atribut": "UCR Category", "porast_mae_sati_mean": 0.030798, "porast_mae_sati_std": 0.034997 },
-      { "atribut": "occ_hour", "porast_mae_sati_mean": 0.027817, "porast_mae_sati_std": 0.054806 },
-      { "atribut": "occ_dayofweek", "porast_mae_sati_mean": 0.009879, "porast_mae_sati_std": 0.046310 },
-      { "atribut": "Highest Offense Description", "porast_mae_sati_mean": 0.006716, "porast_mae_sati_std": 0.018651 },
-      { "atribut": "Location Type", "porast_mae_sati_mean": -0.002176, "porast_mae_sati_std": 0.055986 },
-      { "atribut": "APD District", "porast_mae_sati_mean": -0.017789, "porast_mae_sati_std": 0.021422 },
-      { "atribut": "APD Sector", "porast_mae_sati_mean": -0.018323, "porast_mae_sati_std": 0.059196 }
-    ]
+      {
+        "atribut": "report_lag_hours",
+        "porast_mae_sati_mean": 15.85549,
+        "porast_mae_sati_std": 0.874809
+      },
+      {
+        "atribut": "Highest Offense Code",
+        "porast_mae_sati_mean": 12.90249,
+        "porast_mae_sati_std": 0.145884
+      },
+      {
+        "atribut": "Family Violence",
+        "porast_mae_sati_mean": 11.126442,
+        "porast_mae_sati_std": 0.442329
+      },
+      {
+        "atribut": "is_weekend",
+        "porast_mae_sati_mean": 1.677514,
+        "porast_mae_sati_std": 0.105634
+      },
+      {
+        "atribut": "Occurred Time",
+        "porast_mae_sati_mean": 0.250015,
+        "porast_mae_sati_std": 0.05743
+      },
+      {
+        "atribut": "Report Time",
+        "porast_mae_sati_mean": 0.105634,
+        "porast_mae_sati_std": 0.004394
+      },
+      {
+        "atribut": "Category Description",
+        "porast_mae_sati_mean": 0.068702,
+        "porast_mae_sati_std": 0.007398
+      },
+      {
+        "atribut": "Council District",
+        "porast_mae_sati_mean": 0.067366,
+        "porast_mae_sati_std": 0.028736
+      },
+      {
+        "atribut": "occ_month",
+        "porast_mae_sati_mean": 0.04426,
+        "porast_mae_sati_std": 0.038747
+      },
+      {
+        "atribut": "UCR Category",
+        "porast_mae_sati_mean": 0.030798,
+        "porast_mae_sati_std": 0.034997
+      },
+      {
+        "atribut": "occ_hour",
+        "porast_mae_sati_mean": 0.027817,
+        "porast_mae_sati_std": 0.054806
+      },
+      {
+        "atribut": "occ_dayofweek",
+        "porast_mae_sati_mean": 0.009879,
+        "porast_mae_sati_std": 0.04631
+      },
+      {
+        "atribut": "Highest Offense Description",
+        "porast_mae_sati_mean": 0.006716,
+        "porast_mae_sati_std": 0.018651
+      },
+      {
+        "atribut": "Location Type",
+        "porast_mae_sati_mean": -0.002176,
+        "porast_mae_sati_std": 0.055986
+      },
+      {
+        "atribut": "APD District",
+        "porast_mae_sati_mean": -0.017789,
+        "porast_mae_sati_std": 0.021422
+      },
+      {
+        "atribut": "APD Sector",
+        "porast_mae_sati_mean": -0.018323,
+        "porast_mae_sati_std": 0.059196
+      }
+    ],
+    "spearman_heatmap": {
+      "labels": [
+        "occ_hour",
+        "occ_dayofweek",
+        "occ_month",
+        "is_weekend",
+        "report_lag_hours",
+        "Highest Offense Code",
+        "Occurred Time",
+        "Report Time",
+        "log1p_clear_h"
+      ],
+      "matrix": [
+        [
+          1.0,
+          -0.04,
+          0.02,
+          -0.04,
+          0.03,
+          -0.02,
+          0.04,
+          -0.01,
+          0.01
+        ],
+        [
+          -0.04,
+          1.0,
+          -0.05,
+          -0.01,
+          0.0,
+          0.0,
+          0.01,
+          -0.05,
+          0.04
+        ],
+        [
+          0.02,
+          -0.05,
+          1.0,
+          0.02,
+          0.02,
+          0.03,
+          -0.01,
+          0.02,
+          0.02
+        ],
+        [
+          -0.04,
+          -0.01,
+          0.02,
+          1.0,
+          0.03,
+          0.0,
+          -0.01,
+          0.02,
+          0.15
+        ],
+        [
+          0.03,
+          0.0,
+          0.02,
+          0.03,
+          1.0,
+          0.01,
+          -0.0,
+          -0.04,
+          0.52
+        ],
+        [
+          -0.02,
+          0.0,
+          0.03,
+          0.0,
+          0.01,
+          1.0,
+          -0.01,
+          0.02,
+          0.5
+        ],
+        [
+          0.04,
+          0.01,
+          -0.01,
+          -0.01,
+          -0.0,
+          -0.01,
+          1.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.01,
+          -0.05,
+          0.02,
+          0.02,
+          -0.04,
+          0.02,
+          -0.0,
+          1.0,
+          -0.06
+        ],
+        [
+          0.01,
+          0.04,
+          0.02,
+          0.15,
+          0.52,
+          0.5,
+          -0.0,
+          -0.06,
+          1.0
+        ]
+      ]
+    }
+  },
+  "dimensionality_reduction": {
+    "spearman_heatmap": {
+      "labels": [
+        "occ_hour",
+        "occ_dayofweek",
+        "occ_month",
+        "is_weekend",
+        "report_lag_hours",
+        "Highest Offense Code",
+        "Occurred Time",
+        "Report Time",
+        "log1p_clear_h"
+      ],
+      "matrix": [
+        [
+          1.0,
+          -0.04,
+          0.02,
+          -0.04,
+          0.03,
+          -0.02,
+          0.04,
+          -0.01,
+          0.01
+        ],
+        [
+          -0.04,
+          1.0,
+          -0.05,
+          -0.01,
+          0.0,
+          0.0,
+          0.01,
+          -0.05,
+          0.04
+        ],
+        [
+          0.02,
+          -0.05,
+          1.0,
+          0.02,
+          0.02,
+          0.03,
+          -0.01,
+          0.02,
+          0.02
+        ],
+        [
+          -0.04,
+          -0.01,
+          0.02,
+          1.0,
+          0.03,
+          0.0,
+          -0.01,
+          0.02,
+          0.15
+        ],
+        [
+          0.03,
+          0.0,
+          0.02,
+          0.03,
+          1.0,
+          0.01,
+          -0.0,
+          -0.04,
+          0.52
+        ],
+        [
+          -0.02,
+          0.0,
+          0.03,
+          0.0,
+          0.01,
+          1.0,
+          -0.01,
+          0.02,
+          0.5
+        ],
+        [
+          0.04,
+          0.01,
+          -0.01,
+          -0.01,
+          -0.0,
+          -0.01,
+          1.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.01,
+          -0.05,
+          0.02,
+          0.02,
+          -0.04,
+          0.02,
+          -0.0,
+          1.0,
+          -0.06
+        ],
+        [
+          0.01,
+          0.04,
+          0.02,
+          0.15,
+          0.52,
+          0.5,
+          -0.0,
+          -0.06,
+          1.0
+        ]
+      ]
+    }
   }
 }

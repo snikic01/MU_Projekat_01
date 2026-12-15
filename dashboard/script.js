@@ -304,9 +304,50 @@ async function init() {
     renderKpis(data);
     renderTuningComparison(data);
     renderCharts(data);
+    const heatmapData =
+      data.time_to_clear_feature_importance?.spearman_heatmap ||
+      data.dimensionality_reduction?.spearman_heatmap;
+    renderSpearmanHeatmap(heatmapData);
   } catch (err) {
     showError(`${err.message} — pokreni python -m http.server 8000 u root folderu.`);
   }
+}
+
+function renderSpearmanHeatmap(heatmapData) {
+  const container = document.getElementById("spearman-heatmap-container");
+  if (!container) return;
+
+  if (!heatmapData || !Array.isArray(heatmapData.labels) || !Array.isArray(heatmapData.matrix)) {
+    container.innerHTML = `<div style="color:#94a3b8;font-size:11px;">Nema podataka za Spearman heatmap u summary.json.</div>`;
+    return;
+  }
+
+  const { labels, matrix } = heatmapData;
+  const n = labels.length;
+
+  let html = `<div class="heatmap-grid" style="grid-template-columns: 115px repeat(${n}, minmax(42px, 1fr));">`;
+  html += `<div class="hm-corner"></div>`;
+  for (const col of labels) {
+    html += `<div class="hm-col-label" title="${col}">${col}</div>`;
+  }
+
+  for (let i = 0; i < n; i++) {
+    html += `<div class="hm-row-label" title="${labels[i]}">${labels[i]}</div>`;
+    for (let j = 0; j < n; j++) {
+      const raw = matrix[i]?.[j];
+      const val = Number.isFinite(Number(raw)) ? Number(raw) : 0;
+      const absVal = Math.min(Math.abs(val), 1);
+      const bg =
+        val >= 0
+          ? `rgba(56, 189, 248, ${(0.12 + absVal * 0.78).toFixed(2)})`
+          : `rgba(248, 113, 113, ${(0.12 + absVal * 0.78).toFixed(2)})`;
+      const textColor = absVal > 0.55 ? "#08111e" : "#e2e8f0";
+      html += `<div class="hm-cell" style="background:${bg};color:${textColor};" title="${labels[i]} vs ${labels[j]}: ${val.toFixed(2)}">${val.toFixed(2)}</div>`;
+    }
+  }
+
+  html += `</div>`;
+  container.innerHTML = html;
 }
 
 init();
