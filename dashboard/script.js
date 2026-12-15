@@ -240,11 +240,63 @@ function renderCharts(data) {
       scales: { x: { ticks: { maxTicksLimit: 5 } } },
     },
   });
+
+  // 6 & 7: Analiza vremena do rešenja (Time-to-Clear)
+  const ttc = data.time_to_clear_feature_importance;
+  if (ttc) {
+    const topPerm = ttc.permutation_importance_mae_hours.slice(0, 10);
+    new Chart(document.getElementById("permImportanceChart"), {
+      type: "bar",
+      data: {
+        labels: topPerm.map((d) => d.atribut),
+        datasets: [
+          {
+            label: "Porast MAE (sati)",
+            data: topPerm.map((d) => Number(d.porast_mae_sati_mean.toFixed(2))),
+            backgroundColor: topPerm.map((d) =>
+              d.porast_mae_sati_mean > 1.0 ? "#34d399" : "#38bdf8"
+            ),
+            borderRadius: 4,
+          },
+        ],
+      },
+      options: {
+        ...commonOpts,
+        indexAxis: "y",
+        plugins: { legend: { display: false } },
+        scales: { x: { ticks: { maxTicksLimit: 5 } } },
+      },
+    });
+
+    const spearman = ttc.spearman_correlation;
+    new Chart(document.getElementById("spearmanChart"), {
+      type: "bar",
+      data: {
+        labels: spearman.map((d) => d.atribut),
+        datasets: [
+          {
+            label: "Spearman r",
+            data: spearman.map((d) => Number(d.spearman_r.toFixed(3))),
+            backgroundColor: spearman.map((d) =>
+              d.spearman_r >= 0 ? "#38bdf8" : "#f87171"
+            ),
+            borderRadius: 4,
+          },
+        ],
+      },
+      options: {
+        ...commonOpts,
+        indexAxis: "y",
+        plugins: { legend: { display: false } },
+        scales: { x: { ticks: { maxTicksLimit: 5 } } },
+      },
+    });
+  }
 }
 
 async function init() {
   try {
-    const res = await fetch("./summary.json");
+    const res = await fetch(`./summary.json?v=${Date.now()}`);
     if (!res.ok) {
       throw new Error(`HTTP ${res.status} pri učitavanju summary.json`);
     }

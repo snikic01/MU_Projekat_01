@@ -11,7 +11,7 @@
   <div class="app">
     <header class="header">
       <h1>Austin Crime Data — ML pregled</h1>
-      <p>2024–2026 • EDA na X_train • 5-fold CV PR-AUC • X_test evaluacija</p>
+      <p>2024–2026 • EDA na X_train • 5-fold CV PR-AUC • X_test evaluacija • Time-to-Clear analiza</p>
     </header>
 
     <div id="error-box" class="error-box" role="alert"></div>
@@ -45,9 +45,19 @@
         <h2>5. Top lokacije — rešenost (%)</h2>
         <div class="canvas-wrap"><canvas id="locationChart"></canvas></div>
       </article>
+
+      <article class="card">
+        <h2>6. Vreme do rešenja — Permutaciona važnost (Δ MAE sati)</h2>
+        <div class="canvas-wrap"><canvas id="permImportanceChart"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>7. Vreme do rešenja — Spearman korelacija</h2>
+        <div class="canvas-wrap"><canvas id="spearmanChart"></canvas></div>
+      </article>
     </main>
   </div>
 
-  <script src="./script.js?v=3"></script>
+  <script src="./script.js?v=4"></script>
 </body>
 </html>
