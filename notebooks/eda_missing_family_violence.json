@@ -1,0 +1,15 @@
+{
+  "missing_pct": {
+    "Location Type": 0.01,
+    "APD Sector": 0.18,
+    "APD District": 0.26,
+    "Census Block Group": 0.58,
+    "Council District": 0.86,
+    "UCR Category": 58.23,
+    "Category Description": 58.23
+  },
+  "family_violence_rate": {
+    "N": 20.19,
+    "Y": 55.24
+  }
+}
